@@ -36,8 +36,21 @@ void MotionModule::begin()
 		Timber.e("Failed to findBMA423 - check your wiring!");
 	}
 
-	SensorBMA423::configAccelerometer();
+	// Feature-config writes (step counter etc.) are only reliable while the
+	// BMA423 advanced power-save is OFF. configure() only disables it during
+	// the one-time config-blob upload, so on warm wakeups the feature enables
+	// were being ignored and the step counter never started.
+	SensorBMA423::disablePowerSave();
+
+	// Step counter algorithm expects the accelerometer at 50 Hz; the default
+	// 200 Hz prevents the BMA423 from detecting steps (counter stays 0).
+	SensorBMA423::configAccelerometer(SensorBMA423::RANGE_4G,
+									  SensorBMA423::ODR_50HZ,
+									  SensorBMA423::BW_NORMAL_AVG4,
+									  SensorBMA423::PERF_CONTINUOUS_MODE);
 	SensorBMA423::enableAccelerometer();
+	SensorBMA423::enablePedometer();
+	SensorBMA423::resetPedometer(); // TEMP: kick the algorithm like the BMA example
 	SensorBMA423::enableFeature(SensorBMA423::FEATURE_STEP_CNTR |
 									SensorBMA423::FEATURE_ANY_MOTION |
 									SensorBMA423::FEATURE_ACTIVITY |
@@ -45,7 +58,6 @@ void MotionModule::begin()
 									SensorBMA423::FEATURE_WAKEUP,
 								true);
 	SensorBMA423::setRemapAxes(SensorBMA423::REMAP_TOP_LAYER_LEFT_CORNER);
-	SensorBMA423::enablePedometer();
 	SensorBMA423::disablePedometerIRQ();
 	SensorBMA423::enableTiltIRQ();
 	SensorBMA423::enableWakeupIRQ();
@@ -84,10 +96,14 @@ uint32_t MotionModule::getCurrentSteps()
 {
 	uint32_t now = millis();
 	// Update once every 60 seconds (60000 ms)
-	if (now - lastUpdate >= 60000 || lastUpdate == 0)
+	if (true) // TEMP debug: always read live
 	{
 		steps = SensorBMA423::getPedometerCounter();
 		lastUpdate = now;
+		int16_t ax = 0, ay = 0, az = 0; // TEMP debug
+		SensorBMA423::getAccelerometer(ax, ay, az);
+		Timber.i("BMA423 raw step counter: %u | accel x=%d y=%d z=%d", steps, ax,
+				 ay, az);
 	}
 	return steps;
 }

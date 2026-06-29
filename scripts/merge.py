@@ -53,7 +53,7 @@ def replace_in_files(base_path: Path, old_text: str, new_text: str):
             try:
                 text = file_path.read_text(encoding="utf-8")
             except UnicodeDecodeError:
-                print(f"⚠️ Skipping non-text file: {file_path}")
+                print(f"[WARN] Skipping non-text file: {file_path}")
                 continue
 
                 # Skip files where old_text isn't found to avoid unnecessary writes
@@ -62,7 +62,7 @@ def replace_in_files(base_path: Path, old_text: str, new_text: str):
 
             new_content = text.replace(old_text, new_text)
             file_path.write_text(new_content, encoding="utf-8")
-            print(f"✅ Replaced in: {file_path}")
+            print(f"[OK] Replaced in: {file_path}")
 
 def merge_bins(pairs, out_path, new_pairs, chip):
     """
@@ -122,7 +122,7 @@ def merge_bins(pairs, out_path, new_pairs, chip):
     with open(file_path, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=4)
 
-    print(f"✅ Wrote merged file: {out_path} ({len(buf)} bytes)")
+    print(f"[OK] Wrote merged file: {out_path} ({len(buf)} bytes)")
 
 def read_version(content):
     major = re.search(r'#define\s+CHRONOS_WATCHY_MAJOR\s+(\d+)', content)
@@ -199,7 +199,7 @@ def after_build(source, target, env):
     # Parse offset + .bin pairs
     pairs = re.findall(r"(0x[0-9a-fA-F]+)\s+(\S+\.bin)", upload_cmd)
     if not pairs:
-        print("❌ Could not detect any binary segments from upload command!")
+        print("[ERROR] Could not detect any binary segments from upload command!")
         print(upload_cmd)
         return
 
@@ -209,7 +209,7 @@ def after_build(source, target, env):
     for offset, path in pairs:
         cmd += f"{offset} {path} "
         file_name = path.split(sep)[-1]
-        new_name = f"{env_name}_{vers}_{info['build']}_{file_name.replace(".bin", f"_{offset}.bin")}"
+        new_name = f"{env_name}_{vers}_{info['build']}_{file_name.replace('.bin', f'_{offset}.bin')}"
         shutil.copyfile(path, dest_dir + f"/{new_name}")
         new_pairs.append((offset,new_name))
 

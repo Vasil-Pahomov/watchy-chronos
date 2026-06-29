@@ -19,48 +19,39 @@
 	<view>
 		<style name="style_main" />
 
-		<bluetooth align="top_right" />
-		<lv_image src="ic_nav">
+		<!-- Bluetooth indicator - top left -->
+		<bluetooth align="top_left" />
+
+		<!-- Battery - top right: percentage + bottom-up fill indicator.
+		     The "batt_bar" value is updated from DisplayModule::update() by name. -->
+		<lv_obj align="top_right" width="content" height="content" bg_opa="0" border_width="0" pad_all="0" pad_column="4" layout="flex" flex_flow="row" flex_cross_place="center">
+			<lv_label bind_text="subject_battery" bind_format="%d%%" style_text_font="NS_Regular_16" />
+			<lv_obj width="15" height="25" bg_opa="0" border_width="0" pad_all="0">
+				<lv_obj name="batt_nub" align="top_mid" width="7" height="3" bg_color="0x000000" border_width="0" radius="0" />
+				<lv_bar name="batt_bar" align="bottom_mid" width="15" height="22" min="0" max="100" value="50"
+					style_border_width="2" style_border_color="0x000000" style_radius="2" style_bg_opa="0" style_pad_all="2"
+					style_bg_color="0x000000:indicator" style_bg_opa="255:indicator" style_radius="0:indicator" />
+			</lv_obj>
+		</lv_obj>
+
+		<!-- Navigation arrow - only visible while navigating -->
+		<lv_image src="ic_nav" align="top_mid">
 			<bind_flag_if_not_eq subject="subject_navigation" flag="hidden" ref_value="1" />
 		</lv_image>
 
-		<lv_label bind_text="subject_time" style_text_font="NS_Bold_40" align="top_mid" y="5" />
-		<lv_label bind_text="subject_date" style_text_font="NS_Regular_20" align="top_mid" y="45" />
+		<!-- Date (weekday - day - month) - above the time, uppercased in DisplayModule -->
+		<lv_label bind_text="subject_date" style_text_font="NS_Bold_30" align="top_mid" y="40" />
 
-		<icon_text y="105" icon="ic_steps" bind_text="subject_steps" />
-		<icon_text y="135" icon="ic_calories" bind_text="subject_calories" />
-		<icon_text y="165" icon="ic_distance" bind_text="subject_distance" bind_format="%s" />
+		<!-- Time - large, centered between the date and the bottom row -->
+		<lv_label bind_text="subject_time" style_text_font="NS_Bold_72" align="center" y="17" />
 
-		<icon_text
-			align="top_right"
-			flex_flow="row_reverse"
-			y="105"
-			icon="ic_watch"
-			bind_text="subject_battery"
-			bind_format="%d%%"
-		/>
-		<icon_text
-			align="top_right"
-			flex_flow="row_reverse"
-			y="135"
-			icon="ic_phone"
-			bind_text="subject_phone_battery"
-			bind_format="%d%%"
-		/>
-		<icon_text
-			align="top_right"
-			flex_flow="row_reverse"
-			y="165"
-			icon="ic_sync"
-			bind_text="subject_last_sync"
-			bind_format="%s"
-		/>
+		<!-- Steps - bottom left (number only) -->
+		<lv_label bind_text="subject_steps" bind_format="%d" style_text_font="NS_Regular_30" align="bottom_left" />
 
-		<lv_obj align="top_mid" y="65">
-			<style name="style_cont" />
-			<lv_image name="h_icon" src="ic_sun_cloud" x="46" y="51" />
-			<lv_label bind_text="subject_temperature" style_text_font="NS_Regular_30" style_pad_top="5" />
-			<lv_label bind_text="subject_temp_unit" style_text_font="NS_Regular_16" />
+		<!-- Weather - bottom right: icon left of temperature, aligned with steps -->
+		<lv_obj align="bottom_right" width="content" height="content" bg_opa="0" border_width="0" pad_all="0" pad_column="4" layout="flex" flex_flow="row" flex_cross_place="end">
+			<lv_image name="h_icon" src="ic_sun_cloud" />
+			<lv_label bind_text="subject_temperature" bind_format="%d°" style_text_font="NS_Regular_30" />
 		</lv_obj>
 	</view>
 </screen>

@@ -63,6 +63,8 @@ extern lv_font_t * NS_Bold_30;
 
 extern lv_font_t * NS_Bold_40;
 
+extern lv_font_t * NS_Bold_72;
+
 extern lv_font_t * NS_Regular_ru_16;
 
 extern lv_font_t * NS_Regular_ru_20;

@@ -187,6 +187,15 @@
 			as_file="false"
 			symbols="°·"
 		/>
+		<bin
+			name="NS_Bold_72"
+			size="72"
+			src_path="fonts/NotoSans-Bold.ttf"
+			bpp="2"
+			range=""
+			as_file="false"
+			symbols="0123456789: "
+		/>
 
 		<bin
 			name="NS_Regular_ru_16"

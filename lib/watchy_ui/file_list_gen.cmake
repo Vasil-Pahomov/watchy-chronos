@@ -10,6 +10,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/fonts/NS_Bold_20_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/NS_Bold_30_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/NS_Bold_40_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/NS_Bold_72_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/NS_Bold_ru_20_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/NS_Bold_ru_30_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/NS_Bold_ru_40_data.c

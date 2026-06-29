@@ -232,17 +232,20 @@ void DisplayModule::update() {
 
   uint32_t steps = mDevice.mMotion.getCurrentSteps();
 
-  String time = mDevice.mWatch.getHourZ() + mDevice.mWatch.getTime(":%M ") +
-                mDevice.mWatch.getAmPmC(false);
+  String time = String(mDevice.mWatch.getHourC()) + mDevice.mWatch.getTime(":%M");
+  String ampm = mDevice.mWatch.getAmPmC(false);
+  if (ampm.length()) {
+    time += " " + ampm;
+  }
   lv_subject_copy_string(&subject_time, time.c_str());
-  lv_subject_copy_string(
-      &subject_date,
+  String dateStr =
       String(lv_translation_get(
-                 mDevice.getDay(mDevice.mWatch.getDayofWeek()).c_str()) +
-             mDevice.mWatch.getTime(" %d ") +
-             lv_translation_get(
-                 mDevice.getMonth(mDevice.mWatch.getMonth() + 1).c_str()))
-          .c_str());
+          mDevice.getDay(mDevice.mWatch.getDayofWeek()).c_str())) +
+      mDevice.mWatch.getTime(" %d ") +
+      lv_translation_get(
+          mDevice.getMonth(mDevice.mWatch.getMonth() + 1).c_str());
+  dateStr.toUpperCase();
+  lv_subject_copy_string(&subject_date, dateStr.c_str());
   lv_subject_set_int(&subject_hour, mDevice.mWatch.getHourC());
   lv_subject_set_int(&subject_minute, mDevice.mWatch.getMinute());
   lv_subject_set_int(&subject_hour_analog,
@@ -282,6 +285,10 @@ void DisplayModule::update() {
   lv_subject_set_int(&subject_steps, steps);
   lv_subject_set_int(&subject_calories, mHealth.calculateCalories(steps));
   lv_subject_set_int(&subject_battery, mDevice.getBattery());
+  lv_obj_t *batt_bar = lv_obj_find_by_name(home_screen, "batt_bar");
+  if (batt_bar) {
+    lv_bar_set_value(batt_bar, mDevice.getBattery(), LV_ANIM_OFF);
+  }
   lv_subject_set_int(&subject_phone_battery, mDevice.getPhoneBattery());
   lv_subject_copy_string(&subject_last_sync, mDevice.getLastSync().c_str());
 

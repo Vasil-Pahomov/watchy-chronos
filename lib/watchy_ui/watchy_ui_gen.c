@@ -152,6 +152,8 @@ lv_font_t * NS_Bold_30;
 extern lv_font_t NS_Bold_30_data;
 lv_font_t * NS_Bold_40;
 extern lv_font_t NS_Bold_40_data;
+lv_font_t * NS_Bold_72;
+extern lv_font_t NS_Bold_72_data;
 lv_font_t * NS_Regular_ru_16;
 extern lv_font_t NS_Regular_ru_16_data;
 lv_font_t * NS_Regular_ru_20;
@@ -389,6 +391,8 @@ void watchy_ui_init_gen(const char * asset_path)
     NS_Bold_30 = &NS_Bold_30_data;
     /* get font 'NS_Bold_40' from a C array */
     NS_Bold_40 = &NS_Bold_40_data;
+    /* get font 'NS_Bold_72' from a C array */
+    NS_Bold_72 = &NS_Bold_72_data;
     /* get font 'NS_Regular_ru_16' from a C array */
     NS_Regular_ru_16 = &NS_Regular_ru_16_data;
     /* get font 'NS_Regular_ru_20' from a C array */
@@ -664,6 +668,7 @@ void watchy_ui_init_gen(const char * asset_path)
     lv_xml_register_font(NULL, "NS_Bold_20", NS_Bold_20);
     lv_xml_register_font(NULL, "NS_Bold_30", NS_Bold_30);
     lv_xml_register_font(NULL, "NS_Bold_40", NS_Bold_40);
+    lv_xml_register_font(NULL, "NS_Bold_72", NS_Bold_72);
     lv_xml_register_font(NULL, "NS_Regular_ru_16", NS_Regular_ru_16);
     lv_xml_register_font(NULL, "NS_Regular_ru_20", NS_Regular_ru_20);
     lv_xml_register_font(NULL, "NS_Regular_ru_30", NS_Regular_ru_30);
